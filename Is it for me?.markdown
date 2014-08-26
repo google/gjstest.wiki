@@ -16,11 +16,13 @@ of your tests. Use it where appropriate, and don't use it when you can't or
 don't want to. You'll still get fast, stable, easy to read tests where you do
 use it.
 
-Google JS Test runs tests directly in [http://code.google.com/p/v8/ V8],
-Google's open source JavaScript engine (the one behind Chrome's fast JS
-execution speed); there is no browser involved. This means that tests start up
-and execute extremely quickly, but the trade-off is that the other parts of the
-browser, in particular the DOM, are not available to the test.
+Google JS Test runs tests directly in [V8][], Google's open source JavaScript
+engine (the one behind Chrome's fast JS execution speed); there is no browser
+involved. This means that tests start up and execute extremely quickly, but the
+trade-off is that the other parts of the browser, in particular the DOM, are not
+available to the test.
+
+[V8]: http://code.google.com/p/v8/
 
 As a result, a requirement for using Google JS Test for a test is that the test
 and the code it executes be composed of pure JS. That's not to say that you
