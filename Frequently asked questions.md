@@ -51,11 +51,11 @@ when you change the test, the code being tested, and its dependencies.
 ### Why doesn't Google JS Test present a DOM to the code under test? ###
 
 Google JS Test is built directly on top of Google's super-fast [V8 JavaScript
-engine][v8] engine, with **no browser involved**. In particular, there is no
-overhead of starting a browser, which saves a lot of time. This is what allows
-it to be so fast, but is also what prevents it from offering a real browser DOM
-to its tests. You can work around this and **still use Google Js Test for code
-that manipulates the DOM** however; see the question below.
+Engine][v8], with **no browser involved**. In particular, there is no overhead
+of starting a browser, which saves a lot of time. This is what allows it to be
+so fast, but is also what prevents it from offering a real browser DOM to its
+tests. You can work around this and **still use Google Js Test for code that
+manipulates the DOM** however; see the question below.
 
 [v8]: http://code.google.com/p/v8/
 
