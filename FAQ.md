@@ -1,4 +1,4 @@
-## What are the goals of Google JS Test? ##
+### What are the goals of Google JS Test? ###
 
 Google JS Test is aimed at developers who want to do fast, expressive unit
 testing for things that really are units – self-contained chunks of code that
@@ -24,7 +24,7 @@ minimal output with exactly the information you need, and has a great set of
 matchers for assertions that also work with its built-in support for mocking.
 
 
-## Do I have to learn yet another testing framework API? ##
+### Do I have to learn yet another testing framework API? ###
 
 Maybe. Google JS Test's API is intentionally identical in spirit and almost
 identical in syntax to [gtest][]  and [gmock][], Google's C++ testing and
@@ -36,7 +36,7 @@ well-documented, and works as common sense would expect in most cases.
 [gmock]: http://code.google.com/p/googlemock/
 
 
-## Can I use a browser to work on my tests locally? ##
+### Can I use a browser to work on my tests locally? ###
 
 No problem. Run `gjstest` with the `html_output_file` flag and it will write out
 an appropriate HTML file. For example:
@@ -48,7 +48,7 @@ Chrome), you'll get a nice browser interface to your test. You can refresh it
 when you change the test, the code being tested, and its dependencies.
 
 
-## Why doesn't Google JS Test present a DOM to the code under test? ##
+### Why doesn't Google JS Test present a DOM to the code under test? ###
 
 Google JS Test is built directly on top of Google's super-fast [V8 JavaScript
 engine][v8] engine, with **no browser involved**. In particular, there is no
@@ -60,7 +60,7 @@ that manipulates the DOM** however; see the question below.
 [v8]: http://code.google.com/p/v8/
 
 
-## Can I use Google JS Test to test my code that manipulates the DOM? ##
+### Can I use Google JS Test to test my code that manipulates the DOM? ###
 
 Yes! Google JS Test offers great built-in [mocking][] facilities, and you can
 use this to pass in appropriate mock implementations of the DOM to your code
