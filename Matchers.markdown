@@ -119,7 +119,7 @@ There are also some convenient shorthands:
   * `expectFalse(x)` — equivalent to `expectThat(x, equals(false))`
 
 
-=Defining your own matchers=
+# Defining your own matchers #
 
 A matcher is simply an instance of `gjstest.Matcher`, which requires the
 following parameters to construct:
