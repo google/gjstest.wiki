@@ -49,7 +49,7 @@ Note the following:
   * If you don't use a `.times()` expression, the expectation has an implicit
     cardinality of one. (Actions can affect this; see below.)
 
-[matcher]: http://code.google.com/p/google-js-test/wiki/Matchers
+[matcher]: https://github.com/google/gjstest/wiki/Matchers
 
 
 # Configuring actions #
