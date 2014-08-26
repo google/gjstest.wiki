@@ -56,14 +56,16 @@ code (or indeed any other kind of test).
 For example, suppose you want to write a function that writes an error message
 into a `div`. As a first pass, you might write the function as follows:
 
-    function writeErrorMessage(error, elementName) {
-      // Compose a full error message.
-      fullError = 'An error has occurred: ' + error +
-          'Please try reloading the page.';
-    
-      // Write out the error message.
-      document.getElementsByName(elementName).innerText = fullError;
-    }
+```JavaScript
+function writeErrorMessage(error, elementName) {
+  // Compose a full error message.
+  fullError = 'An error has occurred: ' + error +
+      'Please try reloading the page.';
+
+  // Write out the error message.
+  document.getElementsByName(elementName).innerText = fullError;
+}
+```
 
 Notice the function calls `document.getElementsByName` to find a particular
 element in the DOM. This won't work in Google JS Test unless you make some
@@ -72,12 +74,14 @@ functions return mock elements.
 
 Instead, you can write the function to take the element to write to directly:
 
-    function writeErrorMessage(error, element) {
-      ...
-    
-      // Write out the error message.
-      element.innerText = fullError;
-    }
+```JavaScript
+function writeErrorMessage(error, element) {
+  ...
+
+  // Write out the error message.
+  element.innerText = fullError;
+}
+```
 
 The function's implementation becomes simpler, and the test you need to write
 for it also becomes simpler. You can simply pass in an empty object and make
