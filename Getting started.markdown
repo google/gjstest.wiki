@@ -54,7 +54,9 @@ defined within this file. Let's suppose its definition is in a separate file, so
 that it can be shared with other code in your project. Add the following to a
 file called `namespace.js`:
 
-    var myproject = {};
+```JavaScript
+var myproject = {};
+```
 
 
 # Writing tests #
@@ -65,71 +67,73 @@ Now we want to write some tests for the functions defined in
 nothing special about the filename `some_functions_test.js`; it's just a
 convention.)
 
-    //////////////////////////
-    // getSomeWords
-    //////////////////////////
-    
-    function GetSomeWordsTest() {}
-    registerTestSuite(GetSomeWordsTest);
-    
-    GetSomeWordsTest.prototype.ReturnsCorrectWords = function() {
-      var words = myproject.getSomeWords();
-    
-      // Assert directly what the words should be.
-      expectThat(words, elementsAre(['Hello', 'world']));
-    
-      // Note that you could have also done so as follows, but it doesn't give
-      // error messages that are as nice.
-      expectEq(2, words.length);
-      expectEq('Hello', words[0]);
-      expectEq('world', words[1]);
-    };
-    
-    //////////////////////////
-    // addNumbersAndCallBack
-    //////////////////////////
-    
-    function AddNumbersAndCallBackTest() {
-      // Create a mock function and store it in a place accessible to the test
-      // functions below. A new one will be created for each test method.
-      this.resultCallback_ = createMockFunction();
-    }
-    registerTestSuite(AddNumbersAndCallBackTest);
-    
-    AddNumbersAndCallBackTest.prototype.HandlesPositiveNumbers = function() {
-      var a = 17;
-      var b = 23;
-    
-      // Assert that the mock callback will created above will be called with the
-      // appropriate result.
-      expectCall(this.resultCallback_)(40);
-    
-      // Call the function being tested with the appropriate arguments, including
-      // our mock callback.
-      myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
-    };
-    
-    AddNumbersAndCallBackTest.prototype.HandlesNegativeNumbers = function() {
-      var a = -17;
-      var b = -5;
-    
-      expectCall(this.resultCallback_)(-22);
-    
-      myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
-    };
-    
-    AddNumbersAndCallBackTest.prototype.ThrowsErrorForStringArg = function() {
-      // Make sure that if we give a string instead of a number for the first
-      // argument, the function under test throws an appropriate error.
-    
-      var trivialCallback = function() {};
-      var callWithString =
-          function() {
-              myproject.addNumbersAndCallBack('foo', 17, trivialCallback);
-          };
-    
-      expectThat(callWithString, throwsError(/TypeError.*must be a number/));
-    };
+```JavaScript
+//////////////////////////
+// getSomeWords
+//////////////////////////
+
+function GetSomeWordsTest() {}
+registerTestSuite(GetSomeWordsTest);
+
+GetSomeWordsTest.prototype.ReturnsCorrectWords = function() {
+  var words = myproject.getSomeWords();
+
+  // Assert directly what the words should be.
+  expectThat(words, elementsAre(['Hello', 'world']));
+
+  // Note that you could have also done so as follows, but it doesn't give
+  // error messages that are as nice.
+  expectEq(2, words.length);
+  expectEq('Hello', words[0]);
+  expectEq('world', words[1]);
+};
+
+//////////////////////////
+// addNumbersAndCallBack
+//////////////////////////
+
+function AddNumbersAndCallBackTest() {
+  // Create a mock function and store it in a place accessible to the test
+  // functions below. A new one will be created for each test method.
+  this.resultCallback_ = createMockFunction();
+}
+registerTestSuite(AddNumbersAndCallBackTest);
+
+AddNumbersAndCallBackTest.prototype.HandlesPositiveNumbers = function() {
+  var a = 17;
+  var b = 23;
+
+  // Assert that the mock callback will created above will be called with the
+  // appropriate result.
+  expectCall(this.resultCallback_)(40);
+
+  // Call the function being tested with the appropriate arguments, including
+  // our mock callback.
+  myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
+};
+
+AddNumbersAndCallBackTest.prototype.HandlesNegativeNumbers = function() {
+  var a = -17;
+  var b = -5;
+
+  expectCall(this.resultCallback_)(-22);
+
+  myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
+};
+
+AddNumbersAndCallBackTest.prototype.ThrowsErrorForStringArg = function() {
+  // Make sure that if we give a string instead of a number for the first
+  // argument, the function under test throws an appropriate error.
+
+  var trivialCallback = function() {};
+  var callWithString =
+      function() {
+          myproject.addNumbersAndCallBack('foo', 17, trivialCallback);
+      };
+
+  expectThat(callWithString, throwsError(/TypeError.*must be a number/));
+};
+```
 
 This file defines two _test suites_, one for each function we're testing. A test
 suite is a way to group logically related tests that may need to share setup
@@ -172,7 +176,9 @@ Now we're ready to run the tests we wrote above, making sure that the functions
 we're testing do the write thing. We do this using the `gjstest` tool, which we
 must tell where to find the code. Run the command below:
 
-    gjstest --js_files=namespace.js,some_functions.js,some_functions_test.js
+```Shell
+gjstest --js_files=namespace.js,some_functions.js,some_functions_test.js
+```
 
 Note that we have to give all of the JS files needed by our test and the code it
 is testing, and we have to do so in order. If we left out `namespace.js` or put
