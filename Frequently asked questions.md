@@ -67,5 +67,5 @@ use this to pass in appropriate mock implementations of the DOM to your code
 under test. See ["Is it for me?"][isitforme] for more information about this
 technique.
 
-[mocking]: http://code.google.com/p/google-js-test/wiki/Mocking
-[isitforme]: http://code.google.com/p/google-js-test/wiki/IsItForMe
+[mocking]: https://github.com/google/gjstest/wiki/Mocking
+[isitforme]: https://github.com/google/gjstest/wiki/Is-it-for-me%3F
