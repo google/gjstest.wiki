@@ -39,11 +39,11 @@ in this document.
 
 Equality:
 
-  * `_` (underscore) – Match anything. This does not include missing arguments
+  * `_` (underscore) — Match anything. This does not include missing arguments
     to mock functions.
-  * `isNull` – Match `null`.
-  * `isUndefined` – Match `undefined`.
-  *  `equals(x)` – Match values `y` where `x` === `y`. Note that this means
+  * `isNull` — Match `null`.
+  * `isUndefined` — Match `undefined`.
+  *  `equals(x)` — Match values `y` where `x` === `y`. Note that this means
      matches must be of the same type, and if `x` is an object (or a function,
      etc) then matches must be a reference to `x` itself. Additionally, `x` and
      `y` are considered equal if they are of the same type, `x` has a
@@ -51,48 +51,48 @@ Equality:
 
 Booleans:
 
-  * `evalsToTrue` – Match values which, when casted to a boolean, result in
+  * `evalsToTrue` — Match values which, when casted to a boolean, result in
     `true`.
 
-  * `evalsToFalse` – Match values which, when casted to a boolean, result in
+  * `evalsToFalse` — Match values which, when casted to a boolean, result in
     `false`.
 
 Strings:
 
-  * `containsRegExp(r)` – Match strings that match the regular expression `r`.
-  * `hasSubstr(s)` – Match strings that contain the substring `s`.
+  * `containsRegExp(r)` — Match strings that match the regular expression `r`.
+  * `hasSubstr(s)` — Match strings that contain the substring `s`.
 
 Functions and function arguments:
 
-  * `throwsError(r)` – Match functions which, when executed with zero arguments,
+  * `throwsError(r)` — Match functions which, when executed with zero arguments,
     throw an error whose string form matches the regular expression `r`.
-  * `notPresent` – Match missing arguments to mock functions. (This is distinct
+  * `notPresent` — Match missing arguments to mock functions. (This is distinct
     from present arguments with a value of `undefined`.)
-  * `maybePresent` – Equivalent to `anyOf([_, notPresent])`.
-  * `isMissingArgSentinel` – Match `gjstest.missingArgSentinel`, for use in
+  * `maybePresent` — Equivalent to `anyOf([_, notPresent])`.
+  * `isMissingArgSentinel` — Match `gjstest.missingArgSentinel`, for use in
     testing user-defined matchers. See the comments in `missing_arg_matchers.js`
     for more details.
 
 Arrays and objects:
 
-  * `elementsAre(A)` – Given an array `A` of values and/or matchers, match
+  * `elementsAre(A)` — Given an array `A` of values and/or matchers, match
     arrays of the same length where each elements is equal to or matches the
     corresponding element in `A`.
-  * `contains(x)` – Match arrays that contain an element equal to `x`, or if `x`
+  * `contains(x)` — Match arrays that contain an element equal to `x`, or if `x`
     is a matcher, that contain an element that matches `x`.
-  * `whenSorted(M)` – Match arrays whose elements, when sorted, match the
+  * `whenSorted(M)` — Match arrays whose elements, when sorted, match the
     matcher `M`.
-  * `recursivelyEquals(x)` – Given an object or array `x`, match objects or
+  * `recursivelyEquals(x)` — Given an object or array `x`, match objects or
     arrays whose values are equal to the corresponding value in `x`, recursing
     into contained objects and arrays.
 
 Combining matchers:
 
-  * `not(x)` – Invert the meaning of another matcher. If `x` is not a matcher,
+  * `not(x)` — Invert the meaning of another matcher. If `x` is not a matcher,
     it is treated as the matcher `equals(x)`.
-  * `allOf([x1, x2, x3, ...])` – Match objects that match `x1` and match `x2`
+  * `allOf([x1, x2, x3, ...])` — Match objects that match `x1` and match `x2`
     and … . If any `xn` is not a matcher, it is treated as `equals(xn)`.
-  * `anyOf([x1, x2, x3, ...])` – Match objects that match `x1` or match `x2` or
+  * `anyOf([x1, x2, x3, ...])` — Match objects that match `x1` or match `x2` or
     … . If any `xn` is not a matcher, it is treated as `equals(xn)`.
 
 Numbers:
@@ -101,22 +101,22 @@ Numbers:
   * `greaterThan(x)`
   * `lessOrEqual(x)`
   * `lessThan(x)`
-  * `isNearNumber(x, err)` – Given a number `x`, match numbers `y` such that
+  * `isNearNumber(x, err)` — Given a number `x`, match numbers `y` such that
     `|x - y| <= err`.
 
 There are also some convenient shorthands:
 
-  * `expectEq(expected, actual)` – equivalent to `expectThat(actual,
+  * `expectEq(expected, actual)` — equivalent to `expectThat(actual,
     equals(expected))`
-  * `expectNe(x, actual)` – equivalent to `expectThat(actual, not(equals(x)))`
+  * `expectNe(x, actual)` — equivalent to `expectThat(actual, not(equals(x)))`
 
-  * `expectGe(a, b)` – equivalent to `expectThat(a, greaterOrEqual(b))`
-  * `expectGt(a, b)` – equivalent to `expectThat(a, greaterThan(b))`
-  * `expectLe(a, b)` – equivalent to `expectThat(a, lessOrEqual(b))`
-  * `expectLt(a, b)` – equivalent to `expectThat(a, lessThan(b))`
+  * `expectGe(a, b)` — equivalent to `expectThat(a, greaterOrEqual(b))`
+  * `expectGt(a, b)` — equivalent to `expectThat(a, greaterThan(b))`
+  * `expectLe(a, b)` — equivalent to `expectThat(a, lessOrEqual(b))`
+  * `expectLt(a, b)` — equivalent to `expectThat(a, lessThan(b))`
 
-  * `expectTrue(x)` – equivalent to `expectThat(x, equals(true))`
-  * `expectFalse(x)` – equivalent to `expectThat(x, equals(false))`
+  * `expectTrue(x)` — equivalent to `expectThat(x, equals(true))`
+  * `expectFalse(x)` — equivalent to `expectThat(x, equals(false))`
 
 
 =Defining your own matchers=
