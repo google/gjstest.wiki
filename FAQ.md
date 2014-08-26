@@ -1,20 +1,25 @@
-#summary Frequently asked questions
-
-<wiki:toc />
-
-
-=What are the goals of Google JS Test?=
+## What are the goals of Google JS Test? ##
 
 Google JS Test is aimed at developers who want to do fast, expressive unit
 testing for things that really are units – self-contained chunks of code that
 don't have external dependencies like the browser, or have only external
 dependencies that can be mocked. The most important goals are:
 
-  * *Extremely fast iteration time*. You should be able to write a test or change your code, then immediately see helpful results from Google JS Test without waiting for your tools.
-  * *Useful, readable output*. The test runner should give you only helpful output, and it should be readable by a human at a glance. There should be nothing superfluous and nothing that gets in the way of the real output, like pages and pages of browser runner logging output.
-  * *Expressive assertions and mocking*. There should be a powerful set of built-in ways to express test assertions as well as mock expectations and actions. The extra semantic information these convey should allow for even more useful test output. The set of matchers should be user-extensible.
+  * **Extremely fast iteration time**. You should be able to write a test or
+    change your code, then immediately see helpful results from Google JS Test
+    without waiting for your tools.
 
-Google JS Test is really fast – it takes only milliseconds to run tests. It has
+  * **Useful, readable output**. The test runner should give you only helpful
+    output, and it should be readable by a human at a glance. There should be
+    nothing superfluous and nothing that gets in the way of the real output,
+    like pages and pages of browser runner logging output.
+
+  * **Expressive assertions and mocking**. There should be a powerful set of
+    built-in ways to express test assertions as well as mock expectations and
+    actions. The extra semantic information these convey should allow for even
+    more useful test output. The set of matchers should be user-extensible.
+
+Google JS Test is really fast–it takes only milliseconds to run tests. It has
 minimal output with exactly the information you need, and has a great set of
 matchers for assertions that also work with its built-in support for mocking.
 
