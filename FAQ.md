@@ -19,7 +19,7 @@ dependencies that can be mocked. The most important goals are:
     actions. The extra semantic information these convey should allow for even
     more useful test output. The set of matchers should be user-extensible.
 
-Google JS Test is really fast–it takes only milliseconds to run tests. It has
+Google JS Test is really fast—it takes only milliseconds to run tests. It has
 minimal output with exactly the information you need, and has a great set of
 matchers for assertions that also work with its built-in support for mocking.
 
