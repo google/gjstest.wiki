@@ -7,6 +7,7 @@ situation. Here's a summary:
   * For an existing codebase:
        * For the most part it's not too hard to convert existing tests of pure
          JS code to gjstest.
+
        * Converting tests that touch the DOM directly, rather than through a
          mockable function, requires some refactoring. This may or may not be
          worth the cost, depending on your situation.
@@ -101,6 +102,7 @@ technique:
 
   * A [post][think] by Miško Hevery about why you should inject objects instead
     of creating them in your class or function.
+
   * [Another post][myth] by Miško Hevery dispelling some common misconceptions
     about dependency injection.
 
@@ -126,8 +128,10 @@ too painful:
   * Do the find and replace work necessary to change any cosmetic differences
     between Google JS Test and your existing tests (e.g. changing `assertEquals`
     to `expectEq`).
+
   * If your tests use another mocking framework, convert the code that creates
     mocks and set up expectations.
+
   * Optionally, update your tests to use Google JS Test's system of expressive
     [matchers][Matchers] instead of its existing assertions. For example,
     replace multi-line assertions about arrays with a single `expectThat` call
