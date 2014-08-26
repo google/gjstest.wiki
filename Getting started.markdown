@@ -33,7 +33,7 @@ For the purposes of this tutorial, let's assume that we're working on a file
 called `some_functions.js` with containing several functions we want to test.
 Create the file `some_functions.js` and put the following code in it:
 
-```
+```JavaScript
 // Return some interesting words.
 myproject.getSomeWords = function() {
   return ['Hello', 'World'];
