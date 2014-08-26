@@ -33,16 +33,18 @@ For the purposes of this tutorial, let's assume that we're working on a file
 called `some_functions.js` with containing several functions we want to test.
 Create the file `some_functions.js` and put the following code in it:
 
-    // Return some interesting words.
-    myproject.getSomeWords = function() {
-      return ['Hello', 'World'];
-    };
-    
-    // Add the supplied numbers and then call back with the result.
-    myproject.addNumbersAndCallBack = function(a, b, resultCallback) {
-      var result = a + b;
-      resultCallback(a + b);
-    };
+```
+// Return some interesting words.
+myproject.getSomeWords = function() {
+  return ['Hello', 'World'];
+};
+
+// Add the supplied numbers and then call back with the result.
+myproject.addNumbersAndCallBack = function(a, b, resultCallback) {
+  var result = a + b;
+  resultCallback(a + b);
+};
+```
 
 These are just toy functions; you'd probably have something more interesting in
 your project.
