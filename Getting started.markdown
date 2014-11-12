@@ -75,7 +75,7 @@ convention.)
 function GetSomeWordsTest() {}
 registerTestSuite(GetSomeWordsTest);
 
-GetSomeWordsTest.prototype.ReturnsCorrectWords = function() {
+addTest(GetSomeWordsTest, function ReturnsCorrectWords() {
   var words = myproject.getSomeWords();
 
   // Assert directly what the words should be.
@@ -86,7 +86,7 @@ GetSomeWordsTest.prototype.ReturnsCorrectWords = function() {
   expectEq(2, words.length);
   expectEq('Hello', words[0]);
   expectEq('world', words[1]);
-};
+});
 
 //////////////////////////
 // addNumbersAndCallBack
@@ -99,7 +99,7 @@ function AddNumbersAndCallBackTest() {
 }
 registerTestSuite(AddNumbersAndCallBackTest);
 
-AddNumbersAndCallBackTest.prototype.HandlesPositiveNumbers = function() {
+addTest(AddNumbersAndCallBackTest, function HandlesPositiveNumbers() {
   var a = 17;
   var b = 23;
 
@@ -110,18 +110,18 @@ AddNumbersAndCallBackTest.prototype.HandlesPositiveNumbers = function() {
   // Call the function being tested with the appropriate arguments, including
   // our mock callback.
   myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
-};
+});
 
-AddNumbersAndCallBackTest.prototype.HandlesNegativeNumbers = function() {
+addTest(AddNumbersAndCallBackTest, function HandlesNegativeNumbers() {
   var a = -17;
   var b = -5;
 
   expectCall(this.resultCallback_)(-22);
 
   myproject.addNumbersAndCallBack(a, b, this.resultCallback_);
-};
+});
 
-AddNumbersAndCallBackTest.prototype.ThrowsErrorForStringArg = function() {
+addTest(AddNumbersAndCallBackTest, function ThrowsErrorForStringArg() {
   // Make sure that if we give a string instead of a number for the first
   // argument, the function under test throws an appropriate error.
 
@@ -132,7 +132,7 @@ AddNumbersAndCallBackTest.prototype.ThrowsErrorForStringArg = function() {
       };
 
   expectThat(callWithString, throwsError(/TypeError.*must be a number/));
-};
+});
 ```
 
 This file defines two _test suites_, one for each function we're testing. A test
