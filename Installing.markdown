@@ -9,12 +9,12 @@ for a guide to writing your first test.
 On OS X you can install Google JS Test more easily by using the [Homebrew][]
 package manager.
 
-[Homebrew]: http://mxcl.github.com/homebrew/
+[Homebrew]: http://brew.sh/
 
 Once you have installed Homebrew following the instructions at the link above,
 simply run the following to install Google JS Test:
 
-    brew install google-js-test
+    brew install gjstest
 
 Google JS Test is now installed on your system, and there is no need to follow
 the instructions below.
